@@ -1,0 +1,9 @@
+{
+  "name": "Socratic Tutor",
+  "short_name": "Socratic",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF8F1",
+  "theme_color": "#8C5E22",
+  "description": "自托管苏格拉底防谄媚学习平台（专题包驱动）"
+}

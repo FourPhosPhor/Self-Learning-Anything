@@ -1,0 +1,19 @@
+services:
+  socratic-tutor:
+    build: .
+    container_name: socratic-tutor-web
+    restart: unless-stopped
+    ports:
+      # 宿主机默认仅绑定 127.0.0.1，防止未鉴权接口暴露到局域网或公网
+      # 如需自定义绑定网卡，可在 .env 中设置 BIND_HOST
+      - "${BIND_HOST:-127.0.0.1}:${PORT:-3789}:3789"
+    env_file:
+      - .env
+    environment:
+      # 容器内部需监听 0.0.0.0 以便 Docker 桥接转发到宿主机 127.0.0.1
+      - HOST=0.0.0.0
+    volumes:
+      # 挂载专题包目录：扔进新 .json 文件刷新页面立刻多一门课
+      - ./packs:/app/packs
+      # 挂载持久化学习进度与日志目录
+      - ./data:/app/data
